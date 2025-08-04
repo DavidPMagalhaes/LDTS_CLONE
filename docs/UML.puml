@@ -1,0 +1,107 @@
+@startuml
+class Check {
++ {static} boolean checkAlive(Player,List<Ghost>)
++ {static} boolean checkWon(List<Item>)
+}
+class Ghost {
+- int x
+- char symbol
++ int getX()
++ int getY()
++ char getSymbol()
++ int getOldX()
++ int getOldY()
++ void approach(Player,List<Wall>)
+- void diagonal(int,int,List<Wall>)
+- void vertical(int,List<Wall>)
+- void horizontal(int,List<Wall>)
++ void random(Player,Terminal,List<Wall>)
+}
+class Player {
+- int x
+- char symbol
++ int getX()
++ int getY()
++ char getSymbol()
++ int getOldX()
++ int getOldY()
++ void up(List<Wall>)
++ void down(List<Wall>)
++ void left(List<Wall>)
++ void right(List<Wall>)
+}
+class Wall {
+- int x
+- char symbol
++ int getX()
++ int getY()
++ char getSymbol()
++ {static} boolean wallHit(int,int,List<Wall>)
+}
+class InputKey {
++ {static} KeyStroke getInputKey(Terminal)
+}
+abstract class View {
++ Terminal createTerminal()
++ {static} void drawThings(Terminal,Player,List<Ghost>,List<Wall>,List<Item>,long)
++ {static} void initWin(Terminal,long,List<String>)
++ {static} void initDeath(Terminal,long)
+}
+class Item {
+- int x
+- char symbol
++ int getX()
++ int getY()
++ char getSymbol()
+}
+class Move {
++ {static} void movePlayer(Player,KeyStroke,List<Wall>,List<Item>)
++ {static} void moveGhost(Player,List<Ghost>,Terminal,List<Wall>)
+}
+class Menu {
+~ View view
++ void createMenu()
+}
+class Create {
++ Player createPlayer()
++ List<Ghost> createGhost()
++ List<Item> createItem()
++ List<Wall> createWall()
+}
+class Start {
++ {static} void main(String[])
+}
+class Game {
+~ View view
+~ Create create
+~ Move move
+~ Check check
+~ InputKey inputKey
+~ Score score
++ void Game(Terminal)
+}
+class Score {
++ {static} List<String> initScoreList()
++ {static} void initTXT(long)
+}
+
+
+Game *-- Score
+View *-- Menu
+Game *-- View
+Game *-- Check
+Check *-- Game
+Game *-- Create
+Game *-- InputKey
+Menu *-- Start
+Game *-- Move
+Move *-- Player
+Move *-- Ghost
+Create *-- Player
+Create *-- Ghost
+Create *-- Wall
+Create *-- Item
+InputKey *-- Menu
+InputKey *-- View
+
+@enduml
